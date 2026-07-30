@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francesco | Developer Portfolio</title>
+    <!-- Modern Typography: Outfit for Headings, Fira Code for Technical accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & THEME SETUP
+           ========================================================================== */
+        :root {
+            /* Glassmorphism Variables */
+            --glass-bg: rgba(22, 22, 37, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            --glass-blur: blur(16px);
+            
+            /* Typography Colors */
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1aa;
+            --text-accent: #818cf8; /* Indigo accent */
+            
+            /* Neon/Gradient Accents */
+            --neon-primary: #818cf8;
+            --neon-secondary: #c084fc;
+            --gradient-primary: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            
+            /* Background System */
+            --bg-base: #09090b;
+            
+            /* Spacing & Sizes */
+            --nav-height: 80px;
+            --border-radius-lg: 24px;
+            --border-radius-md: 16px;
+            --border-radius-sm: 8px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           2. GLOBAL RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Ambient Animated Background (The "Blobs") */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        body::before {
+            background: var(--neon-primary);
+            width: 40vw;
+            height: 40vw;
+            top: -10vw;
+            left: -10vw;
+        }
+
+        body::after {
+            background: var(--neon-secondary);
+            width: 35vw;
+            height: 35vw;
+            bottom: -5vw;
+            right: -10vw;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5%, 10%) scale(1.1); }
+            100% { transform: translate(-5%, 5%) scale(0.9); }
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-weight: 300;
+            font-size: 1.1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Code Font */
+        .mono-text {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* ==========================================================================
+           3. UTILITIES & COMPONENTS
+           ========================================================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .section-spacing {
+            padding: 120px 0;
+        }
+
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent; /* Fallback */
+            display: inline-block;
+        }
+
+        /* Glassmorphism Base Class */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle top highlight for glass panels to simulate 3D edge */
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+            z-index: 2;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: none;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(129, 140, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 25px rgba(129, 140, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--glass-highlight);
+        }
+
+        /* Section Headers */
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-header .accent {
+            color: var(--text-accent);
+        }
+
+        /* ==========================================================================
+           4. NAVIGATION
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            padding: 0 5%;
+            pointer-events: none; /* Let clicks pass through empty space */
+        }
+
+        .nav-container {
+            pointer-events: auto; /* Re-enable clicks for the nav itself */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            height: 70px;
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(22, 22, 37, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--neon-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hover indicator line */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition-smooth);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--nav-height);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hero-greeting {
+            color: var(--text-accent);
+            font-weight: 500;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 2.2rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            max-width: 90%;
+            margin-bottom: 20px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Hero Image/Visual Area */
+        .hero-visual {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--border-radius-lg);
+            /* Apply a slight mask to blend edges into the dark background */
+            -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+            mask-image: radial-gradient(circle, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+        }
+        
+        /* Floating decorative tech card over image */
+        .floating-badge {
+            position: absolute;
+            bottom: 40px;
+            left: -30px;
+            padding: 15px 25px;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: float-badge 6s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes float-badge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .badge-icon {
+            font-size: 24px;
+            color: var(--neon-primary);
+        }
+
+        /* ==========================================================================
+           6. ABOUT SECTION (Code Card Layout)
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: stretch;
+        }
+
+        .about-text-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .about-text-container p {
+            font-size: 1.15rem;
+        }
+
+        .highlight-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-left: 3px solid var(--neon-primary);
+            background: rgba(129, 140, 248, 0.05);
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+        }
+
+        /* IDE Style Code Window */
+        .code-window {
+            background: #0f0f13; /* Darker solid background for code contrast */
+            border: 1px solid #2a2a35;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .code-header {
+            background: #1a1a24;
+            padding: 12px 20px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid #2a2a35;
+        }
+
+        .mac-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .mac-dot.red { background-color: #ff5f56; }
+        .mac-dot.yellow { background-color: #ffbd2e; }
+        .mac-dot.green { background-color: #27c93f; }
+
+        .code-content {
+            padding: 30px;
+            overflow-x: auto;
+            color: #a1a1aa;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Syntax Highlighting Colors */
+        .syntax-keyword { color: #c678dd; } /* Purple */
+        .syntax-string { color: #98c379; } /* Green */
+        .syntax-function { color: #61afef; } /* Blue */
+        .syntax-property { color: #e06c75; } /* Red */
+        .syntax-comment { color: #5c6370; font-style: italic; }
+
+        /* ==========================================================================
+           7. TECH STACK (Grid Layout)
+           ========================================================================== */
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .stack-card {
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .stack-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(129, 140, 248, 0.4);
+            background: rgba(22, 22, 37, 0.6);
+        }
+
+        .stack-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--neon-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .stack-card:hover .stack-icon-wrapper {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .stack-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        /* ==========================================================================
+           MODAL STYLES (NEW)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: rgba(22, 22, 37, 0.85);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            position: relative;
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            /* Subtle inner glow */
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            font-size: 1.2rem;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 69, 58, 0.2);
+            color: #ff453a;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-icon {
+            font-size: 2rem;
+            color: var(--neon-primary);
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .modal-body {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .modal-body h4 {
+            color: var(--text-primary);
+            margin: 20px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .modal-body ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+
+        /* ==========================================================================
+           8. GAMING & HOBBIES (Table/List Layout)
+           ========================================================================== */
+        .gaming-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .hardware-panel {
+            padding: 40px;
+        }
+
+        .hardware-panel h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .spec-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .spec-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .spec-value {
+            color: var(--text-primary);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.05);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        /* Games Tags */
+        .games-panel {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .games-panel h3 {
+             font-size: 1.8rem;
+             margin-bottom: 20px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+        }
+
+        .tag:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--neon-secondary);
+            transform: scale(1.05);
+        }
+
+        /* ==========================================================================
+           9. FOOTER
+           ========================================================================== */
+        footer {
+            margin-top: 100px;
+            padding: 60px 5% 30px;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--glass-border);
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-grid, .about-grid, .gaming-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-title { font-size: 4rem; }
+            .hero-visual { height: 400px; }
+            .nav-links { display: none; } /* Hide links on mobile for simplicity in this demo */
+            .nav-container { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION (Fixed Glass Pill) -->
+    <header>
+        <nav class="nav-container">
+            <div class="logo">Fra<span>.</span>dev</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">Chi Sono</a></li>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#gaming">Hardware</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero container section-spacing">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="hero-greeting mono-text">// Hello World</span>
+                    <h1 class="hero-title">
+                        Sono <span class="gradient-text">Francesco</span>
+                    </h1>
+                    <h2 class="hero-subtitle">CS Student & Developer.</h2>
+                    <p class="hero-desc">
+                        Costruisco architetture logiche, sviluppo soluzioni software e ottimizzo ambienti Linux. Basato a Napoli, orientato al codice pulito e alle performance.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="mio_cv.pdf" download class="btn btn-primary">
+                            <i class="fa-solid fa-download"></i> Scarica CV
+                        </a>
+                        <a href="#about" class="btn btn-secondary">
+                            Scopri di più
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <!-- High quality abstract tech rendering fetched via tool -->
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/707619675463683126_0" alt="Abstract Glassmorphism Rendering" class="hero-image">
+                    
+                    <!-- Floating Glass Badge over image -->
+                    <div class="glass-panel floating-badge">
+                        <i class="fa-solid fa-terminal badge-icon"></i>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">CachyOS</div>
+                            <div style="font-size: 0.8rem; color: var(--text-secondary);">Current Environment</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="container section-spacing">
+            <div class="section-header">
+                <h2>Chi <span class="accent">Sono</span></h2>
+                <p>Oltre il codice c'è di più.</p>
+            </div>
+            
+            <div class="about-grid">
+                <!-- Code Style Window -->
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="mac-dot red"></div>
+                        <div class="mac-dot yellow"></div>
+                        <div class="mac-dot green"></div>
+                    </div>
+                    <pre class="code-content mono-text"><code><span class="syntax-comment">// Profilo.ts</span>
+<span class="syntax-keyword">const</span> <span class="syntax-function">developer</span> = {
+  <span class="syntax-property">name</span>: <span class="syntax-string">"Francesco"</span>,
+  <span class="syntax-property">role</span>: <span class="syntax-string">"Computer Science Student"</span>,
+  <span class="syntax-property">location</span>: <span class="syntax-string">"Napoli, IT"</span>,
+  
+  <span class="syntax-property">dailyDriver</span>: {
+    <span class="syntax-property">os</span>: <span class="syntax-string">"Linux CachyOS"</span>,
+    <span class="syntax-property">de</span>: <span class="syntax-string">"KDE Plasma"</span>
+  },
+
+  <span class="syntax-property">interests</span>: [
+    <span class="syntax-string">"Backend Architecture"</span>,
+    <span class="syntax-string">"SysAdmin / Optimization"</span>,
+    <span class="syntax-string">"Competitive Gaming"</span>
+  ],
+  
+  <span class="syntax-property">init</span>: <span class="syntax-keyword">function</span>() {
+    <span class="syntax-keyword">return</span> <span class="syntax-keyword">this</span>.coffeeLevel > <span class="syntax-string">0</span> ? <span class="syntax-string">"Coding..."</span> : <span class="syntax-string">"Sleeping..."</span>;
+  }
+};</code></pre>
+                </div>
+
+                <div class="about-text-container">
+                    <p>
+                        Sono uno studente di Informatica con una profonda curiosità per come i sistemi funzionano "sotto il cofano". Non mi accontento di far funzionare le cose; voglio capire il <em>perché</em> funzionano e come renderle più veloci.
+                    </p>
+                    <p>
+                        Il mio ecosistema preferito è <strong>Linux</strong>. Uso CachyOS quotidianamente, personalizzando KDE Plasma per avere il workflow perfetto tra sessioni di studio, scrittura di codice e gaming.
+                    </p>
+                    
+                    <div class="highlight-box">
+                        <p style="margin: 0; font-size: 1rem; color: var(--text-primary);">
+                            <i class="fa-solid fa-quote-left" style="color: var(--neon-primary); margin-right: 10px;"></i>
+                            Cerco sempre l'equilibrio perfetto tra astrazione logica e performance hardware.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH STACK SECTION -->
+        <section id="stack" class="container section-spacing">
+            <div class="section-header">
+                <h2>Il mio <span class="accent">Tech Stack</span></h2>
+                <p>Gli strumenti che utilizzo per trasformare caffè in software. Clicca sulle card per i dettagli.</p>
+            </div>
+
+            <div class="stack-grid">
+                <!-- Card 1: Java -->
+                <div class="glass-panel stack-card" onclick="openModal('modal-java')">
+                    <div class="stack-icon-wrapper">
+                        <i class="fa-brands fa-java"></i>
+                    </div>
+                    <h3>Java</h3>
+                    <p>Sviluppo di logica complessa, strutture dati e progettazione Object-Oriented. Il linguaggio principale del mio percorso accademico.</p>
+                </div>
+
+                <!-- Card 2: PostgreSQL -->
+                <div class="glass-panel stack-card" onclick="openModal('modal-postgres')">
+                    <div class="stack-icon-wrapper">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3>PostgreSQL</h3>
+                    <p>Progettazione di schemi relazionali, query avanzate e amministrazione di database tramite strumenti come pgAdmin.</p>
+                </div>
+
+                <!-- Card 3: Linux -->
+                <div class="glass-panel stack-card" onclick="openModal('modal-linux')">
+                    <div class="stack-icon-wrapper">
+                        <i class="fa-brands fa-linux"></i>
+                    </div>
+                    <h3>Linux OS</h3>
+                    <p>Amministrazione di sistema, scripting Bash, gestione di pacchetti e ottimizzazione kernel (CachyOS) per massime performance.</p>
+                </div>
+
+                <!-- Card 4: LaTeX -->
+                <div class="glass-panel stack-card" onclick="openModal('modal-latex')">
+                    <div class="stack-icon-wrapper">
+                        <span class="mono-text" style="font-size: 20px;">TeX</span>
+                    </div>
+                    <h3>LaTeX</h3>
+                    <p>Composizione tipografica avanzata per la stesura rigorosa e professionale di documentazione tecnica e appunti universitari.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HARDWARE & GAMING SECTION -->
+        <section id="gaming" class="container section-spacing">
+            <div class="section-header">
+                <h2>Battlestation & <span class="accent">Gaming</span></h2>
+                <p>Dove passo il mio tempo libero (e non solo).</p>
+            </div>
+
+            <div class="gaming-grid">
+                <!-- Hardware Specs -->
+                <div class="glass-panel hardware-panel">
+                    <h3><i class="fa-solid fa-microchip accent"></i> Specifiche Setup</h3>
+                    <div class="spec-list">
+                        <div class="spec-item">
+                            <span class="spec-label">Processore (CPU)</span>
+                            <span class="spec-value">Intel Core i5-12400F</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Scheda Video (GPU)</span>
+                            <span class="spec-value">NVIDIA RTX 5070</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Dissipazione</span>
+                            <span class="spec-value">AIO Liquido 360mm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Memoria (RAM)</span>
+                            <span class="spec-value">64 GB DDR4</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Monitor Principale</span>
+                            <span class="spec-value">Ultrawide 34"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gaming Tags -->
+                <div class="games-panel">
+                    <h3 style="color: var(--text-primary);">In rotazione attualmente</h3>
+                    <p>Dal rilassamento del modding all'adrenalina del competitive, ecco a cosa sto giocando:</p>
+                    
+                    <div class="tags-container">
+                        <div class="tag">
+                            <i class="fa-solid fa-cube" style="color: #4ade80;"></i>
+                            <span>Minecraft (Modded / Hardcore)</span>
+                        </div>
+                        <div class="tag">
+                            <i class="fa-solid fa-crosshairs" style="color: #f87171;"></i>
+                            <span>Rainbow Six Siege (Competitive)</span>
+                        </div>
+                        <div class="tag">
+                            <i class="fa-solid fa-layer-group" style="color: #fbbf24;"></i>
+                            <span>Scopa (Primiera rigorosa)</span>
+                        </div>
+                        <div class="tag">
+                            <i class="fa-solid fa-code" style="color: #818cf8;"></i>
+                            <span>Ricing Linux Desktop</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2 class="gradient-text">Fra.dev</h2>
+                <p>Napoli, IT &bull; Disponibile per nuovi progetti</p>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Francesco. Progettato e sviluppato con HTML e puro CSS (Glassmorphism UI).</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         MODALS (HIDDEN BY DEFAULT)
+         ========================================================================== -->
+    
+    <!-- Modal: Java -->
+    <div class="modal-overlay" id="modal-java">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-java')"><i class="fa-solid fa-times"></i></button>
+            <div class="modal-header">
+                <i class="fa-brands fa-java modal-icon"></i>
+                <h3 class="modal-title">Approfondimento: Java</h3>
+            </div>
+            <div class="modal-body">
+                <p>Java è il linguaggio con cui ho costruito le mie fondamenta nell'Informatica. Non lo uso solo per superare gli esami, ma per comprendere a fondo i pattern architetturali.</p>
+                <h4>Competenze Chiave:</h4>
+                <ul>
+                    <li><strong>Programmazione Object-Oriented (OOP):</strong> Ereditarietà, polimorfismo, incapsulamento.</li>
+                    <li><strong>Strutture Dati e Algoritmi:</strong> Implementazione custom di liste, alberi, grafi e algoritmi di ordinamento/ricerca.</li>
+                    <li><strong>Gestione Memoria:</strong> Comprensione del Garbage Collector e ottimizzazione dell'uso della memoria (Heap vs Stack).</li>
+                    <li><strong>Multithreading:</strong> Gestione della concorrenza e sincronizzazione tra thread.</li>
+                </ul>
+                <p><em>Prossimo step:</em> Approfondire Spring Boot per architetture a microservizi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: PostgreSQL -->
+    <div class="modal-overlay" id="modal-postgres">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-postgres')"><i class="fa-solid fa-times"></i></button>
+            <div class="modal-header">
+                <i class="fa-solid fa-database modal-icon"></i>
+                <h3 class="modal-title">Approfondimento: PostgreSQL</h3>
+            </div>
+            <div class="modal-body">
+                <p>Considero il dato come la parte più preziosa di qualsiasi applicazione. PostgreSQL è il mio RDBMS di riferimento per affidabilità e funzionalità avanzate.</p>
+                <h4>Competenze Chiave:</h4>
+                <ul>
+                    <li><strong>Progettazione Schemi:</strong> Modelli E-R, normalizzazione (fino alla 3NF) e integrità referenziale.</li>
+                    <li><strong>Query Ottimizzate:</strong> JOIN complessi, subquery, window functions e aggregazioni.</li>
+                    <li><strong>Performance Tuning:</strong> Analisi dei piani di esecuzione (EXPLAIN ANALYZE) e creazione di indici strategici (B-Tree, Hash).</li>
+                    <li><strong>Tooling:</strong> Uso intensivo di pgAdmin per l'amministrazione, i backup e il monitoraggio.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Linux -->
+    <div class="modal-overlay" id="modal-linux">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-linux')"><i class="fa-solid fa-times"></i></button>
+            <div class="modal-header">
+                <i class="fa-brands fa-linux modal-icon"></i>
+                <h3 class="modal-title">Approfondimento: Linux OS</h3>
+            </div>
+            <div class="modal-body">
+                <p>Non considero Linux solo un sistema operativo, ma il mio ambiente di sviluppo per eccellenza. Attualmente giro su CachyOS per spremere ogni goccia di performance dal mio hardware.</p>
+                <h4>Competenze Chiave:</h4>
+                <ul>
+                    <li><strong>SysAdmin di base:</strong> Gestione processi, permessi (chmod/chown), networking e systemd.</li>
+                    <li><strong>Scripting:</strong> Automazione task ripetitivi tramite script Bash.</li>
+                    <li><strong>Ottimizzazione (Ricing):</strong> Personalizzazione spinta di KDE Plasma e utilizzo di kernel custom (schedulatori BORE/EEVDF).</li>
+                    <li><strong>Gestione Pacchetti:</strong> Padronanza di pacman, yay (AUR) e containerizzazione base (Docker).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: LaTeX -->
+    <div class="modal-overlay" id="modal-latex">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('modal-latex')"><i class="fa-solid fa-times"></i></button>
+            <div class="modal-header">
+                <span class="mono-text modal-icon" style="font-size: 24px;">TeX</span>
+                <h3 class="modal-title">Approfondimento: LaTeX</h3>
+            </div>
+            <div class="modal-body">
+                <p>Perché usare Word quando puoi <em>programmare</em> i tuoi documenti? Uso LaTeX per tutto il materiale universitario e le relazioni tecniche.</p>
+                <h4>Competenze Chiave:</h4>
+                <ul>
+                    <li><strong>Strutturazione:</strong> Creazione di documenti rigorosi con indici, bibliografie (BibTeX) e cross-reference.</li>
+                    <li><strong>Matematica & Formule:</strong> Impaginazione perfetta di espressioni matematiche complesse, teoremi e dimostrazioni.</li>
+                    <li><strong>Diagrammi:</strong> Utilizzo di pacchetti come TikZ per generare grafici e schemi architetturali direttamente da codice.</li>
+                    <li><strong>Template Custom:</strong> Creazione di classi di documento personalizzate per mantenere uno stile coerente nei miei appunti.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT FOR MODAL INTERACTION
+         ========================================================================== -->
+    <script>
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        }
+
+        // Close modal when clicking outside the content box
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Close modal on Escape key press
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const activeModal = document.querySelector('.modal-overlay.active');
+                if (activeModal) {
+                    activeModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

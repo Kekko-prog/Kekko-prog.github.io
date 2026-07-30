@@ -1,0 +1,74 @@
+/* 1. Stile globale della pagina */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #1a1b26; /* Grigio molto scuro */
+    color: #a9b1d6; /* Testo chiaro azzurrino */
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif; /* Un font senza grazie, molto pulito */
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6; /* Rende il testo più leggibile */
+}
+
+/* 2. Personalizzazione dei Titoli */
+h1, h2 {
+    color: #7aa2f7; /* Blu acceso per farli risaltare */
+}
+
+/* 3. Il menu di navigazione */
+nav {
+    background-color: #24283b; /* Sfondo leggermente più chiaro del body */
+    padding: 15px;
+    border-radius: 8px; /* Arrotonda gli angoli del riquadro */
+    text-align: center;
+}
+
+nav a {
+    color: #bb9af7; /* Viola per i link */
+    text-decoration: none; /* Rimuove l'antiestetica sottolineatura blu */
+    margin: 0 15px; /* Crea spazio ai lati di ogni link */
+    font-weight: bold;
+}
+
+/* L'effetto ":hover" si attiva quando ci passi sopra col mouse! */
+nav a:hover {
+    color: #ff9e64; /* Arancione al passaggio del mouse */
+}
+
+/* 4. Le sezioni di contenuto (Chi sono, Tech Stack, ecc.) */
+section {
+    background-color: #24283b;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #7aa2f7; /* Una barra decorativa laterale */
+}
+
+/* 5. Miglioriamo la tabella */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Unisce i bordi delle celle */
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #414868; /* Una riga sottile tra gli elementi */
+    text-align: left;
+}
+
+.btn-download {
+    display: inline-block;
+    background-color: #7aa2f7;
+    color: #1a1b26;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.btn-download:hover {
+    background-color: #ff9e64;
+}
